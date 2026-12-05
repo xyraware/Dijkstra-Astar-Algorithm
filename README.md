@@ -14,7 +14,7 @@ A collection of Python experiments with shortest-path algorithms on weighted gra
 
 ## Setup
 
-Use Python 3 and a virtual environment:
+Use Python 3 and a virtual environment. Run these commands from the repository root. A graphical desktop is needed for interactive examples. Dependency versions are not pinned or runtime-validated yet:
 
 ```bash
 python -m venv .venv
@@ -32,6 +32,12 @@ python A-starAlgo.py
 ```
 
 In the A* window, left-click to set the start, then the goal, then obstacles. Right-click removes a cell. Press Space to search and C to reset.
+
+## Reading the visualization
+
+The A* grid uses orange for the start, cyan for the goal, black for barriers, green for queued cells, red for expanded cells and purple for the reconstructed path. The current 700-pixel window uses a 30-by-30 grid with integer cell widths; avoid clicking the unused strip along the bottom or right edge.
+
+The current priority queue does not refresh the priority of a node already queued when a better route is found. Shortest-path correctness has not yet been validated against a reference implementation.
 
 ## Scope
 
