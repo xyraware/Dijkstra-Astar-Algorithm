@@ -72,22 +72,21 @@ def reconstruct_path(came_from, current, draw):
 def algorithm(draw, grid, start, end):
     count = 0
     open_set = PriorityQueue()
-    open_set.put((0, count, start))
+    open_set.put((h(start.get_pos(), end.get_pos()), count, start))
     came_from = {}
     g_score = {spot: float("inf") for row in grid for spot in row}
     g_score[start] = 0
     f_score = {spot: float("inf") for row in grid for spot in row}
     f_score[start] = h(start.get_pos(), end.get_pos())
 
-    open_set_hash = {start}
-
     while not open_set.empty():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                pygame.quit()
+                return None
 
-        current = open_set.get()[2]
-        open_set_hash.remove(current)
+        priority, _, current = open_set.get()
+        if priority != f_score[current]:
+            continue
 
         if current == end:
             reconstruct_path(came_from, end, draw)
@@ -102,11 +101,9 @@ def algorithm(draw, grid, start, end):
                 came_from[neighbor] = current
                 g_score[neighbor] = temp_g_score
                 f_score[neighbor] = temp_g_score + h(neighbor.get_pos(), end.get_pos())
-                if neighbor not in open_set_hash:
-                    count += 1
-                    open_set.put((f_score[neighbor], count, neighbor))
-                    open_set_hash.add(neighbor)
-                    neighbor.set_type(OPEN)
+                count += 1
+                open_set.put((f_score[neighbor], count, neighbor))
+                neighbor.set_type(OPEN)
 
         draw()
 
@@ -170,6 +167,8 @@ def main(win, width):
             if pygame.mouse.get_pressed()[0]: # левая кнопка
                 pos = pygame.mouse.get_pos()
                 row, col = get_clicked_pos(pos, ROWS, width)
+                if not (0 <= row < ROWS and 0 <= col < ROWS):
+                    continue
                 spot = grid[row][col]
                 if not start and spot != end:
                     start = spot
@@ -185,6 +184,8 @@ def main(win, width):
             elif pygame.mouse.get_pressed()[2]: # правая кнопка
                 pos = pygame.mouse.get_pos()
                 row, col = get_clicked_pos(pos, ROWS, width)
+                if not (0 <= row < ROWS and 0 <= col < ROWS):
+                    continue
                 spot = grid[row][col]
                 spot.set_type(EMPTY)
                 if spot == start:
@@ -198,7 +199,9 @@ def main(win, width):
                         for spot in row:
                             spot.update_neighbors(grid)
 
-                    algorithm(lambda: draw(win, grid, ROWS, width), grid, start, end)
+                    if algorithm(lambda: draw(win, grid, ROWS, width), grid, start, end) is None:
+                        run = False
+                        break
 
                 if event.key == pygame.K_c:
                     start = None
