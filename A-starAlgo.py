@@ -3,8 +3,7 @@ import math
 from queue import PriorityQueue
 
 WIDTH = 700
-WIN = pygame.display.set_mode((WIDTH, WIDTH))
-pygame.display.set_caption("A* Pathfinding Visualization")
+
 
 # Цвета
 CLOSED = (255, 0, 0)
@@ -210,4 +209,6 @@ def main(win, width):
 
     pygame.quit()
 
-main(WIN, WIDTH)
+if __name__ == "__main__":
+    pygame.display.set_caption("A* Pathfinding Visualization")
+    main(pygame.display.set_mode((WIDTH, WIDTH)), WIDTH)
