@@ -14,7 +14,7 @@ A collection of Python experiments with shortest-path algorithms on weighted gra
 
 ## Setup
 
-Use Python 3 and a virtual environment. Run these commands from the repository root. A graphical desktop is needed for interactive examples. Dependency versions are not pinned or runtime-validated yet:
+CI uses Python 3.11 on Linux. Run these commands from the repository root. Interactive examples require a graphical desktop.
 
 ```bash
 python -m venv .venv
@@ -35,10 +35,14 @@ In the A* window, left-click to set the start, then the goal, then obstacles. Ri
 
 ## Reading the visualization
 
-The A* grid uses orange for the start, cyan for the goal, black for barriers, green for queued cells, red for expanded cells and purple for the reconstructed path. The current 700-pixel window uses a 30-by-30 grid with integer cell widths; avoid clicking the unused strip along the bottom or right edge.
+The A* grid uses orange for the start, cyan for the goal, black for barriers, green for queued cells, red for expanded cells and purple for the reconstructed path. The current 700-pixel window uses a 30-by-30 grid with integer cell widths. Clicks in the unused strip are ignored.
 
-The current priority queue does not refresh the priority of a node already queued when a better route is found. Shortest-path correctness has not yet been validated against a reference implementation.
+Every improved route gets a new priority queue entry. The search skips stale entries. Run `python demo.py` to compare the displayed A* path length with a NetworkX reference on a grid with a gap and a grid with a solid wall.
 
 ## Scope
 
 These are educational algorithm visualizations, not a production robot navigation stack. The A* example uses a four-connected grid with unit movement costs. No performance benchmarks are claimed.
+
+## Verification
+
+Run `python -m unittest discover -v` from the repository root. The GitHub Actions workflow also generates a demonstration under `outputs/` and attaches it to the run.
