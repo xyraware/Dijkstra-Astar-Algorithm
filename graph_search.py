@@ -1,12 +1,13 @@
 """Weighted graph search and reachability helpers."""
 
-from collections import defaultdict
 import heapq
 
 
 # Create graph as a dictionary of dictionaries
 def create_graph(n=10):
-    graph = defaultdict(dict)
+    if n < 0:
+        raise ValueError('n must be nonnegative')
+    graph = {node: {} for node in range(n)}
     # Line graph with distance 10
     for i in range(n - 1):
         graph[i][i + 1] = 10
@@ -14,8 +15,9 @@ def create_graph(n=10):
     # Add shortcuts
     shortcuts = [(0, 3, 25), (2, 5, 20), (4, 7, 30), (6, 9, 25)]
     for u, v, w in shortcuts:
-        graph[u][v] = w
-        graph[v][u] = w
+        if v < n:
+            graph[u][v] = w
+            graph[v][u] = w
     return graph
 
 
